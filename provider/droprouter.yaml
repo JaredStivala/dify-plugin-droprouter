@@ -1,0 +1,61 @@
+provider: droprouter
+label:
+  en_US: DropRouter
+description:
+  en_US: Prepaid access to models from several labs with one key.
+  zh_Hans: 一个预付费密钥即可调用多家实验室的模型。
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: "#F7EFEA"
+help:
+  title:
+    en_US: Get a DropRouter API key
+    zh_Hans: 获取 DropRouter API 密钥
+  url:
+    en_US: https://droprouter.com/#api-keys
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+  - customizable-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API key
+        zh_Hans: API 密钥
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your DropRouter API key
+        zh_Hans: 输入 DropRouter API 密钥
+model_credential_schema:
+  model:
+    label:
+      en_US: Model ID
+      zh_Hans: 模型 ID
+    placeholder:
+      en_US: A chat model ID from droprouter.com/models
+      zh_Hans: droprouter.com/models 上的对话模型 ID
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API key
+        zh_Hans: API 密钥
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your DropRouter API key
+        zh_Hans: 输入 DropRouter API 密钥
+models:
+  llm:
+    predefined:
+      - models/llm/*.yaml
+    position: models/llm/_position.yaml
+extra:
+  python:
+    provider_source: provider/droprouter.py
+    model_sources:
+      - models/llm/llm.py

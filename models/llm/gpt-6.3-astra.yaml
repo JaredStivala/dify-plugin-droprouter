@@ -1,0 +1,42 @@
+model: gpt-6.3-astra
+label:
+  en_US: GPT-6.3 Astra
+model_type: llm
+features:
+  - agent-thought
+  - tool-call
+  - multi-tool-call
+  - stream-tool-call
+model_properties:
+  mode: chat
+  context_size: 128000
+parameter_rules:
+  - name: temperature
+    use_template: temperature
+  - name: max_tokens
+    use_template: max_tokens
+    default: 4096
+    min: 1
+    max: 128000
+  - name: max_cost_usd
+    label:
+      en_US: Cost cap (USD)
+      zh_Hans: 费用上限（美元）
+    type: float
+    help:
+      en_US: The request is not sent if its estimated cost is higher. 0 means no cap.
+      zh_Hans: 预估费用高于此值时不发送请求。0 表示不限制。
+    required: false
+    default: 0
+    min: 0
+    max: 100
+    precision: 4
+  - name: backup_models
+    label:
+      en_US: Backup models
+      zh_Hans: 备用模型
+    type: string
+    help:
+      en_US: Model IDs separated by commas. Tried in order if the model is unavailable or over the cap.
+      zh_Hans: 用逗号分隔的模型 ID。模型不可用或超出上限时依次尝试。
+    required: false
