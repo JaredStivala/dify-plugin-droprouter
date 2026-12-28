@@ -9,8 +9,7 @@ description:
   en_US: Use models from several labs with one prepaid key. Set a spending cap per request and backup models.
   zh_Hans: 使用一个预付费密钥调用多家实验室的模型，可设置单次请求费用上限和备用模型。
 icon: icon.svg
-tags:
-  - llm
+tags: []
 repo: https://github.com/JaredStivala/dify-plugin-droprouter
 contact: support@droprouter.com
 privacy: PRIVACY.md
